@@ -25,8 +25,8 @@ app.use((req, res, next) => {
 
 // Routes
 app.use("/jobs", jobRoutes);
-app.use("/jobs", docketRoutes); // Docket routes under /jobs/:jobId/dockets
-app.use("/dockets", docketRoutes); // Summary route under /dockets/summary
+app.use("/jobs", docketRoutes); // Mounts /:jobId/dockets under /jobs
+app.use("/dockets", docketRoutes); // Mounts /summary under /dockets
 
 // Health check route
 app.get("/", (req, res) => {

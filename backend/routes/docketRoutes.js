@@ -10,13 +10,11 @@ const {
   createDocketSchema,
 } = require("../middlewares/validateRequest");
 
-// GET /dockets/summary - Get summary of all dockets (must be before /:jobId routes)
+// Summary endpoint - will be mounted at /dockets/summary
 router.get("/summary", getDocketsSummary);
 
-// POST /jobs/:jobId/dockets - Create a new docket for a job
-router.post("/:jobId", validate(createDocketSchema), createDocket);
-
-// GET /jobs/:jobId/dockets - Get all dockets for a job with filters
-router.get("/:jobId", getDocketsByJobId);
+// Job-specific docket routes - will be mounted at /jobs/:jobId/dockets
+router.post("/:jobId/dockets", validate(createDocketSchema), createDocket);
+router.get("/:jobId/dockets", getDocketsByJobId);
 
 module.exports = router;
